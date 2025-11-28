@@ -1,0 +1,16 @@
+import axios from 'axios'
+
+const axiosClient = axios.create({
+    baseURL: 'http://localhost:5000/api/todos',
+    headers: {"Content-Type": "application/json",}
+})
+
+axiosClient.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        'API Error : ' + error.response?.data || error.message
+        return Promise.reject(error)
+    }
+)
+
+export default axiosClient
