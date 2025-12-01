@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+@layer components {
+    .todo-card {
+        @apply flex items-center justify-between gap-2
+        bg-slate-900 p-3.5 mb-10 max-w-screen-lg rounded-lg
+        inset-shadow-sm inset-shadow-slate-950/30
+        hover:bg-slate-800 hover:py-[0.9rem] hover:rounded-lg transition-all duration-100 ease-linear;
+    }
+
+    .todo-card-complete {
+        @apply flex items-center justify-between gap-2
+        bg-emerald-950 p-3.5 mb-10 max-w-screen-lg rounded-lg
+        inset-shadow-sm inset-shadow-[#001F12]/30
+        hover:bg-emerald-900 hover:py-[0.9rem] hover:rounded-lg transition-all duration-100 ease-linear;
+    }
+
+    .todo-title {
+        @apply text-white text-4xl font-bold my-14 underline underline-offset-8;
+    }
+
+    .div-addTodo {
+        @apply w-full max-w-md flex items-center justify-between gap-3
+        rounded-xl py-4 px-5 bg-slate-900
+    }
+
+    .input-addTodo {
+        @apply flex-1 min-w-0 w-full text-white text-lg outline-none
+        placeholder:italic placeholder:text-lg placeholder:text-white placeholder:opacity-30;
+    }
+
+    /*CHECK BOX*/
+    .checkbox {
+        @apply appearance-none w-6 h-6 border-2 border-slate-300 rounded-md cursor-pointer;
+        @apply transition-all duration-200;
+        position: relative;
+    }
+    .checkbox:checked {
+        @apply bg-green-700 border-green-700;
+    }
+    .checkbox:checked::after {
+        content: "";
+        position: absolute;
+        left: 0.42rem;
+        top: 0;
+        width: 0.5rem;
+        height: 1rem;
+        border: solid white;
+        border-width: 0 0.188rem 0.188rem 0;
+        transform: rotate(45deg);
+    }
+
+    .task-title {
+        @apply text-white text-xl font-semibold mb-3
+    }
+}

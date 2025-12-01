@@ -13,8 +13,8 @@ const getTodos = async (req, res) => {
 //CREATE TODO
 const createTodo = async (req, res) => {
     try {
-        const {title} = req.body;
-        const newTodo = await Todo.create({title})
+        const todo = req.body;
+        const newTodo = await Todo.create(todo)
         res.status(201).json(newTodo)
     } catch (err) {
         res.status(400).json({message: 'Invalid Credentials', err})
@@ -24,11 +24,11 @@ const createTodo = async (req, res) => {
 //UPDATE TODO
 const updateTodo = async (req, res) => {
     try {
-        const {id} = req.params
+        const id = req.params.id
         const updateTodo = await Todo.findByIdAndUpdate(
             id,
             req.body,
-            {new: true}
+            {new:true}
         )
         res.status(200).json(updateTodo)
     } catch (err) {

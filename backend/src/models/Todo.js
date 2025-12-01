@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const TodoSchema = new mongoose.Schema(
     {
-        title: {
+        todo: {
             type: String,
             required: true,
         },
@@ -15,6 +15,6 @@ const TodoSchema = new mongoose.Schema(
         timestamps: true,
     }
 )
-const Todo = mongoose.model('Todo', TodoSchema);
+const Todo = mongoose.model('Todos', TodoSchema);
 
 export default Todo
