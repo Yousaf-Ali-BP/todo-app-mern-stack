@@ -9,6 +9,11 @@ const TodoSchema = new mongoose.Schema(
         isComplete: {
             type: Boolean,
             default: false,
+        },
+        userId:{
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true,
         }
     },
     {

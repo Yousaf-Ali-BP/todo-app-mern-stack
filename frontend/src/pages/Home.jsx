@@ -11,14 +11,12 @@ function Home() {
             return currentTodos
 
         }
-
-
     )
 
     //FETCH ALL TODO'S
     useEffect(() => {
         const fetchTodos = async () => {
-            const res = await axiosClient.get('/')
+            const res = await axiosClient.get('/todos/')
             setTodos(res.data)
         }
         fetchTodos()
@@ -26,7 +24,7 @@ function Home() {
 
     //ADD TODO
     const addTodo = async (value) => {
-        const res = await axiosClient.post('/', {
+        const res = await axiosClient.post('/todos/', {
             todo: value.todo,
             isComplete: false
         })
@@ -37,7 +35,7 @@ function Home() {
 
     //UPDATE TODO
     const updateTodo = async (todoId, status) => {
-        const res=await axiosClient.put(`/${todoId}`, {isComplete: status})
+        const res=await axiosClient.put(`/todos/${todoId}`, {isComplete: status})
         const savedTodo = res.data
         setTodos((prev) =>
             prev.map((todo) => todo._id === todoId ? savedTodo : todo)
@@ -46,7 +44,7 @@ function Home() {
 
     //REMOVE TODO
     const removeTodo = async (todoId) => {
-        await axiosClient.delete(`/${todoId}`)
+        await axiosClient.delete(`/todos/${todoId}`)
         setTodos((prev) =>prev.filter((todo)=>todo._id !== todoId))
 
     }
