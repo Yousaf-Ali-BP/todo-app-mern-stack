@@ -1,13 +1,7 @@
 
 import dotenv from 'dotenv';
-import path from 'path';
-import {fileURLToPath} from 'url';
-
-// __dirname fix for ES modules
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-// Load env vars
-dotenv.config({path: path.join(__dirname, '..', '.env')});
+dotenv.config();
+console.log("GOOGLE CLIENT ID =", process.env.GOOGLE_CLIENT_ID);
 
 import express from 'express';
 import cors from 'cors';
