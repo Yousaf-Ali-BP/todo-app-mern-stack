@@ -21,7 +21,10 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin:process.env.FRONTEND_URL,
+    origin:[
+        process.env.FRONTEND_URL,
+        'https://taskflowio.vercel.app'
+    ],
     credentials: true,
     methods: ["GET", "POST","PUT",'DELETE'],
     allowedHeaders: ["Content-Type"],
