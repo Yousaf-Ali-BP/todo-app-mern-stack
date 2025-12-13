@@ -34,6 +34,7 @@ connectDB()
     .then((response) => console.log(response))
     .catch(err => console.log(err));
 
+app.set('trust proxy', 1);
 //Session Middleware
 app.use(session({
         name: 'sid',
