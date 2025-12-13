@@ -5,8 +5,8 @@ const startGoogleAuth = passport.authenticate('google', {scope: ['profile', 'ema
 
 //GET GOOGLE CALLBACK
 const handleGoogleCallback = passport.authenticate('google', {
-    successRedirect:'http://localhost:5173/',
-    failureRedirect:"http://localhost:5173/login",
+    successRedirect:`http://${process.env.FRONTEND_URL}/`,
+    failureRedirect:`http://${process.env.FRONTEND_URL}/login`,
     session: true
 })
 
